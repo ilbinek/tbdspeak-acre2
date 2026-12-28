@@ -1,0 +1,17 @@
+{
+  "id": "acre2",
+  "name": "ACRE2",
+  "version": "0.1.2",
+  "api": "0.8",
+  "description": "Advanced Combat Radio Environment 2 for Arma 3: radios, speech in the open, intercoms, as with TeamSpeak.",
+  "author": "TBDSpeak, from the work of the ACRE2 Team",
+  "homepage": "https://github.com/ilbinek/tbdspeak-acre2",
+  "license": "GPL-3.0",
+  "permissions": ["voice", "mic", "session.read", "self.channel", "net.listen", "peers", "audio.voices", "sound"],
+  "listen": [
+    {"name": "from-ts", "kind": "pipe", "pipe": "acre_comm_pipe_fromTS"},
+    {"name": "to-ts", "kind": "pipe", "pipe": "acre_comm_pipe_toTS"}
+  ],
+  "game": ["arma3_x64.exe", "arma3.exe"],
+  "window": "Debug view"
+}
