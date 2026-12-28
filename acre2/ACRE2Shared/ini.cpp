@@ -7,6 +7,8 @@ http://code.google.com/p/inih/
 
 */
 
+#include "compat.h"
+
 #include <stdio.h>
 #include <ctype.h>
 #include <string.h>

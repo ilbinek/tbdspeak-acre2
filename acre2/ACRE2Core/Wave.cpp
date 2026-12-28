@@ -1,3 +1,4 @@
+#include "compat.h"
 #include <SDKDDKVer.h>
 #include <stdio.h>
 #include <tchar.h>
@@ -25,7 +26,7 @@ CWave::~CWave(void)
     if (IsValid())
     {
         // Clear sound data buffer
-        free(m_lpData);
+        delete[] m_lpData;
         m_lpData = NULL;
         m_dwSize = 0;
     }
@@ -37,7 +38,7 @@ BOOL CWave::Load(std::string wavFile)
 
 
 
-    std::ifstream file;
+    acre::ifstream file;
     file.open(wavFile, std::fstream::in | std::fstream::binary);
     if (file.bad() || !file.is_open())
         return FALSE;
@@ -46,7 +47,7 @@ BOOL CWave::Load(std::string wavFile)
     file.read((char *)&this->m_Descriptor.size, sizeof(this->m_Descriptor.size));
     file.read((char *)this->m_Descriptor.wave, sizeof(this->m_Descriptor.wave));
 
-    char testChunk[4];
+    char testChunk[4] = {};
 
     file.read(testChunk, 4);
 
@@ -70,11 +71,21 @@ BOOL CWave::Load(std::string wavFile)
 
         file.read(testChunk, 4);
 
-        while (strncmp(testChunk, "data", 4) != 0 && !file.eof()) {
+        while (strncmp(testChunk, "data", 4) != 0 && file.good()) {
             file.read(testChunk, 4);
         }
         if (strncmp(testChunk, "data", 4) == 0) {
             file.read((char *)&this->m_dwSize, sizeof(this->m_dwSize));
+
+            // Not more than there is in the file
+            const std::streamoff start = file.tellg();
+            file.seekg(0, std::ifstream::end);
+            const std::streamoff available = (start < 0) ? 0 : static_cast<std::streamoff>(file.tellg()) - start;
+            file.seekg(start, std::ifstream::beg);
+            if (this->m_dwSize > available) {
+                this->m_dwSize = static_cast<DWORD>(available);
+            }
+
             if (this->m_dwSize%2 == 1) {
                 this->m_dwSize -= 1;
             }

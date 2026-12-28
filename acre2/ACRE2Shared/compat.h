@@ -24,6 +24,18 @@
     #include <crtdbg.h>
 #endif
 
+// The plugin for TBDSpeak is WebAssembly, where there are neither threads (see EntrantWorker.h) nor files
+#ifdef __wasm__
+    #define ACRE_NO_THREADS
+    #include "MemoryFiles.h"
+#else
+    #include <fstream>
+    namespace acre {
+        using std::ifstream;
+        using std::ofstream;
+    }
+#endif
+
 /*
 // only pragma lib the non-lib builds
 #ifndef _LIB

@@ -37,6 +37,7 @@ public:
     DECLARE_MEMBER(std::string, FromPipeName);
     DECLARE_MEMBER(std::string, ToPipeName);
 
+public:
     inline void setConnectedWrite(const bool value) { m_connectedWrite = value; }
     inline bool getConnectedWrite() const { return m_connectedWrite; }
 

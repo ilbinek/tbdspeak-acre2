@@ -7,6 +7,7 @@
 #include "Log.h"
 
 #include <cmath>
+#include <vector>
 #pragma comment(lib, "x3daudio.lib")
 #pragma comment(lib, "xaudio2.lib")
 
@@ -33,7 +34,7 @@ acre::Result CFilterPosition::process(short* samples, int sampleCount, int chann
     //LOCK(player);
     //LOCK(CEngine::getInstance()->getSelf());
     float killCoef;
-    float *Matrix = new float[1 * channels];
+    std::vector<float> Matrix(1 * channels);
 
     //LOG("channels: %d", channels);
     if (!this->p_IsInitialized) {
@@ -56,7 +57,7 @@ acre::Result CFilterPosition::process(short* samples, int sampleCount, int chann
 
     DSPSettings.SrcChannelCount = 1;
     DSPSettings.DstChannelCount = channels;
-    DSPSettings.pMatrixCoefficients = Matrix;
+    DSPSettings.pMatrixCoefficients = Matrix.data();
 
     speaker_position.x = params->getParam("speakerPosX");
     speaker_position.y = params->getParam("speakerPosY");
@@ -190,9 +191,6 @@ acre::Result CFilterPosition::process(short* samples, int sampleCount, int chann
             samples[x+i] = (short)(samples[x+i] * Matrix[i] * killCoef);
         }
     }
-
-    if (Matrix)
-        delete Matrix;
 
     return acre::Result::ok;
 }

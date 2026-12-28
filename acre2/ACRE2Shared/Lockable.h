@@ -3,6 +3,13 @@
 
 #include <mutex>
 
+#ifdef ACRE_NO_THREADS
+class CLockable {
+public:
+    void lock( void ) {};
+    void unlock( void ) {};
+};
+#else
 class CLockable {
 private:
     std::recursive_mutex m_lockable_mutex;
@@ -15,3 +22,4 @@ public:
         m_lockable_mutex.unlock();
     };
 };
+#endif

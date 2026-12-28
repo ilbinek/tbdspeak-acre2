@@ -17,9 +17,10 @@ acre::Result CSoundEngine::onEditPlaybackVoiceDataEvent(acre::id_t id, short* sa
         return acre::Result::error;
     CPlayer *player;
 
-    for (int x = 0; x < sampleCount * channels; x += channels) {
+    const float premixGlobalVolume = CAcreSettings::getInstance()->getPremixGlobalVolume();
+    for (int x = 0; (x < sampleCount * channels) && (premixGlobalVolume != 1.0f); x += channels) {
         for (int i = 0; i < channels; i++) {
-            float result = static_cast<float>(samples[x + i]) * CAcreSettings::getInstance()->getPremixGlobalVolume();
+            float result = static_cast<float>(samples[x + i]) * premixGlobalVolume;
 
             if (result > LIMITER::max()) result = LIMITER::max();
             else if (result < LIMITER::min()) result = LIMITER::min();
@@ -77,9 +78,10 @@ acre::Result CSoundEngine::onEditMixedPlaybackVoiceDataEvent(short* samples, int
     memset(samples, 0x00, (sampleCount*channels)*sizeof(short) );
     this->getSoundMixer()->mixDown(samples, sampleCount, channels, speakerMask);
 
-    for (int x = 0; x < sampleCount * channels; x += channels) {
+    const float globalVolume = CAcreSettings::getInstance()->getGlobalVolume();
+    for (int x = 0; (x < sampleCount * channels) && (globalVolume != 1.0f); x += channels) {
         for (int i = 0; i < channels; i++) {
-            float result = static_cast<float>(samples[x + i]) * CAcreSettings::getInstance()->getGlobalVolume();
+            float result = static_cast<float>(samples[x + i]) * globalVolume;
 
             if (result > LIMITER::max()) result = LIMITER::max();
             else if (result < LIMITER::min()) result = LIMITER::min();

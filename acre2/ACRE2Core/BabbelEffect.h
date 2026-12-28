@@ -14,6 +14,18 @@
 
 class CBabbelEffect : public CSoundMonoEffect {
 private:
+    // The cosine that moves a voice's pitch: it begins anew with every block
+    static double getCarrier(const int i, const float sfreq, const float mfreq) {
+        return cos(((float)i/(sfreq/mfreq))*1.4*M_PI);
+    }
+    struct Carrier {
+        double values[960];
+        Carrier(const float sfreq, const float mfreq) {
+            for (int i = 0; i < 960; ++i) {
+                values[i] = getCarrier(i, sfreq, mfreq);
+            }
+        }
+    };
     Dsp::SimpleFilter<Dsp::Butterworth::LowPass <4>, 1> lpFilter1;
     Dsp::SimpleFilter<Dsp::Butterworth::LowPass <4>, 1> lpFilter2;
     float offset;
@@ -33,9 +45,10 @@ public:
         floatPointer[0] = buffer;
         short *tempSamples = new short[sampleCount];
         memcpy(tempSamples, samples, sizeof(short)*sampleCount);
+        static const Carrier carrier(sfreq, mfreq);
         short maxAmp = 1;
         for (int i = 0; i < sampleCount; ++i) {
-            samples[i] = (short)(((float)tempSamples[i]*1.0f)*cos(((float)i/(sfreq/mfreq))*1.4*M_PI));
+            samples[i] = (short)(((float)tempSamples[i]*1.0f)*(i < 960 ? carrier.values[i] : getCarrier(i, sfreq, mfreq)));
             //samples[i] += (short)(((float)tempSamples[i]*1.0f+offset)*cos(((float)i/(sfreq/500))*4*M_PI)+offset);
             if (abs(samples[i]) > maxAmp)
                 maxAmp = samples[i];
@@ -83,7 +96,7 @@ public:
         //    samples[i] = samples[i]*difference;
         //}
 
-        delete tempSamples;
-        delete buffer;
+        delete[] tempSamples;
+        delete[] buffer;
     };
 };

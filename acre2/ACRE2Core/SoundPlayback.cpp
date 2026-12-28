@@ -37,11 +37,11 @@ acre::Result CSoundPlayback::loadSound(std::string id) {
     std::string tempPath = CEngine::getInstance()->getClient()->getTempFilePath();
     tempPath += "\\";
     tempPath += id;
-    std::ofstream out(tempPath, std::ios::out | std::ios::binary);
+    acre::ofstream out(tempPath, std::ios::out | std::ios::binary);
     if (!out.is_open()) {
         return acre::Result::error;
     }
-    out.write(&decoded[0], decoded.size());
+    out.write(decoded.data(), decoded.size());
     out.close();
 
     item->base64 = "";

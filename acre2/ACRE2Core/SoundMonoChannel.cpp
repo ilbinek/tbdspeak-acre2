@@ -33,7 +33,7 @@ CSoundChannelMono::CSoundChannelMono( int length, bool oneShot ) {
 
 CSoundChannelMono::~CSoundChannelMono() {
     if (this->buffer) {
-        delete this->buffer;
+        delete[] this->buffer;
         this->buffer = NULL;
     }
     for (int i = 0; i < 8; ++i) {

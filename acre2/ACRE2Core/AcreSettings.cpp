@@ -4,7 +4,7 @@
 
 acre::Result CAcreSettings::save(std::string filename) {
     // Write the shit out by hand for now
-    std::ofstream iniFile;
+    acre::ofstream iniFile;
 
     iniFile.open(filename, std::ios::trunc);
     if (!iniFile.is_open()) {
@@ -28,6 +28,7 @@ acre::Result CAcreSettings::save(std::string filename) {
 acre::Result CAcreSettings::load(std::string filename) {
     // Write the shit out by hand for now
     ini_reader config(filename);
+    this->m_Path = filename;
 
     if (config.ParseError() < 0) {
         LOG("Failed to load ACRE ini file. Using defaults...");
@@ -45,7 +46,6 @@ acre::Result CAcreSettings::load(std::string filename) {
     this->m_DisableTS3ChannelSwitch = config.GetBoolean("acre2", "disableTS3ChannelSwitch", false);
 
     //LOG("Config Load: %f,%f", m_GlobalVolume, m_PremixGlobalVolume);
-    this->m_Path = filename;
 
     return acre::Result::ok;
 }

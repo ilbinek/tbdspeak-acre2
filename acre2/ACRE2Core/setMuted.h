@@ -18,7 +18,7 @@ RPC_FUNCTION(setMuted) {
 
         const acre::id_t id = static_cast<acre::id_t>(atoi((char *)vMessage->getParameter(index)));
         index++;
-        const bool status = atoi((char *)vMessage->getParameter(index)) != 0;
+        const bool status = vMessage->getParameter(index) != nullptr && atoi((char *)vMessage->getParameter(index)) != 0;
         index++;
 
         CEngine::getInstance()->getClient()->setMuted(id, status);

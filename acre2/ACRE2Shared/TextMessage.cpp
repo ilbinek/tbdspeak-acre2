@@ -109,6 +109,11 @@ CTextMessage::CTextMessage(char *const value, const size_t len)
     //this->m_Length = 0;
 }
 
+std::string CTextMessage::getParameterAsString(const uint32_t index) const {
+    const unsigned char * value = this->getParameter(index);
+    return (value != nullptr) ? std::string((char *)value) : std::string();
+}
+
 int32_t CTextMessage::getParameterAsInt(const uint32_t index) const {
     const unsigned char * value = this->getParameter(index);
     if (value) {
@@ -130,7 +135,7 @@ float32_t CTextMessage::getParameterAsFloat(const uint32_t index) const {
 }
 
 const unsigned char *const CTextMessage::getParameter(uint32_t index) const {
-    if (index > this->m_ParameterCount) {
+    if ((index > this->m_ParameterCount) || (index >= TEXTMESSAGE_MAX_PARAMETER_COUNT)) {
         return nullptr;
     } else {
         if (this->m_Parameters[index] == nullptr) {
@@ -178,7 +183,7 @@ IMessage *CTextMessage::formatNewMessage(const char * const procedureName, const
     }
     
     char *finalBuffer = (char *)LocalAlloc(LPTR, TEXTMESSAGE_BUFSIZE);
-    if (buffer == nullptr) {
+    if (finalBuffer == nullptr) {
         LOG("LocalAlloc() failed: %d", GetLastError());
         return nullptr;
     }
@@ -187,7 +192,7 @@ IMessage *CTextMessage::formatNewMessage(const char * const procedureName, const
     _snprintf_s(finalBuffer, TEXTMESSAGE_BUFSIZE, TEXTMESSAGE_BUFSIZE-1, "%s:", procedureName); 
     
     va_start(va, format);
-    vsprintf_s(buffer, sizeof(buffer), format, va);
+    vsnprintf(buffer, sizeof(buffer) - strlen(finalBuffer), format, va); // cut off if there is no room: names can be long
     va_end(va);
 
     strcat_s(finalBuffer, TEXTMESSAGE_BUFSIZE, buffer);
