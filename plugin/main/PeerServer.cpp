@@ -96,7 +96,7 @@ void CPeerServer::clear() {
 
 void CPeerServer::call(const std::string &message) {
     std::string text = message;
-    CEngine::getInstance()->getRpcEngine()->runProcedure(this, new CTextMessage(&text[0], text.length()));
+    CEngine::getInstance()->getRpcEngine()->runRemoteProcedure(this, new CTextMessage(&text[0], text.length()));
     CEngine::getInstance()->getRpcEngine()->exWorkerStep();
 }
 

@@ -1,7 +1,7 @@
 {
   "id": "acre2",
   "name": "ACRE2",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "api": "0.8",
   "description": "Advanced Combat Radio Environment 2 for Arma 3: radios, speech in the open, intercoms, as with TeamSpeak.",
   "author": "TBDSpeak, from the work of the ACRE2 Team",

@@ -19,6 +19,7 @@ jobs:
       - name: Test
         run: |
           node test/order.mjs build/acre2
+          node test/limits.mjs build/acre2
           for seed in 1 2 3 4 5; do node test/hostile.mjs build/acre2 "$seed"; done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

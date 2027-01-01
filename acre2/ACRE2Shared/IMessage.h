@@ -15,7 +15,7 @@ public:
     virtual const char *const getProcedureName(void) const = 0;
 
     virtual const unsigned char *const getParameter(const uint32_t index) const = 0;
-    virtual std::string getParameterAsString(const uint32_t index) const = 0; // empty if there is none
+    virtual std::string getParameterAsString(const uint32_t index) const = 0; // Empty if missing
     virtual int32_t getParameterAsInt(const uint32_t index) const = 0;
     virtual float32_t getParameterAsFloat(const uint32_t index) const = 0;
     virtual uint32_t getParameterCount(void) const = 0;

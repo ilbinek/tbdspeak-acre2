@@ -27,7 +27,7 @@ import zipfile
 
 # What the plugin says when the mod asks for its version, which has to be the mod's own or ACRE2 warns
 # every player. Raise it with every release of the mod.
-MOD_VERSION = "2.14.0.1064"
+MOD_VERSION = "2.15.0.1066"
 
 SDK_VERSION = "35"
 SDK_URL = "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-{0}/wasi-sdk-{0}.0-{1}.tar.gz"

@@ -110,8 +110,8 @@ CTextMessage::CTextMessage(char *const value, const size_t len)
 }
 
 std::string CTextMessage::getParameterAsString(const uint32_t index) const {
-    const unsigned char * value = this->getParameter(index);
-    return (value != nullptr) ? std::string((char *)value) : std::string();
+    const unsigned char *const value = this->getParameter(index);
+    return (value != nullptr) ? std::string((const char *)value) : std::string();
 }
 
 int32_t CTextMessage::getParameterAsInt(const uint32_t index) const {
@@ -192,10 +192,15 @@ IMessage *CTextMessage::formatNewMessage(const char * const procedureName, const
     _snprintf_s(finalBuffer, TEXTMESSAGE_BUFSIZE, TEXTMESSAGE_BUFSIZE-1, "%s:", procedureName); 
     
     va_start(va, format);
-    vsnprintf(buffer, sizeof(buffer) - strlen(finalBuffer), format, va); // cut off if there is no room: names can be long
+    const int length = _vsnprintf_s(buffer, sizeof(buffer), _TRUNCATE, format, va);
     va_end(va);
 
-    strcat_s(finalBuffer, TEXTMESSAGE_BUFSIZE, buffer);
+    // Parameters may come from the network. The *_s functions would end the process if the message does not fit.
+    if ((length < 0) || (strncat_s(finalBuffer, TEXTMESSAGE_BUFSIZE, buffer, _TRUNCATE) != 0)) {
+        LOG("ERR: message was too long");
+        LocalFree(finalBuffer);
+        return nullptr;
+    }
 
     CTextMessage *msg = new CTextMessage(finalBuffer, strlen(finalBuffer) + 1);
 
@@ -230,8 +235,8 @@ IMessage *CTextMessage::createNewMessage(char *procedureName, ... ) {
     va_start(va, procedureName);
     char *ptr = va_arg( va, char * );
     while (ptr != nullptr) {
-        strcat_s(buffer, TEXTMESSAGE_BUFSIZE, ptr);
-        strcat_s(buffer, TEXTMESSAGE_BUFSIZE, ",");
+        strncat_s(buffer, TEXTMESSAGE_BUFSIZE, ptr, _TRUNCATE);
+        strncat_s(buffer, TEXTMESSAGE_BUFSIZE, ",", _TRUNCATE);
         ptr = va_arg( va, char * );    
     }
     va_end(va);

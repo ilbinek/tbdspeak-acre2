@@ -76,16 +76,18 @@ BOOL CWave::Load(std::string wavFile)
         }
         if (strncmp(testChunk, "data", 4) == 0) {
             file.read((char *)&this->m_dwSize, sizeof(this->m_dwSize));
-
-            // Not more than there is in the file
-            const std::streamoff start = file.tellg();
+            // Do not trust the size in the header, limit it to what is in the file
+            const std::streamoff dataBegin = file.tellg();
             file.seekg(0, std::ifstream::end);
-            const std::streamoff available = (start < 0) ? 0 : static_cast<std::streamoff>(file.tellg()) - start;
-            file.seekg(start, std::ifstream::beg);
-            if (this->m_dwSize > available) {
-                this->m_dwSize = static_cast<DWORD>(available);
+            const std::streamoff dataEnd = file.tellg();
+            file.seekg(dataBegin, std::ifstream::beg);
+            if ((dataBegin < 0) || (dataEnd < dataBegin)) {
+                this->m_dwSize = 0;
+                return FALSE;
             }
-
+            if (this->m_dwSize > static_cast<unsigned long long>(dataEnd - dataBegin)) {
+                this->m_dwSize = static_cast<DWORD>(dataEnd - dataBegin);
+            }
             if (this->m_dwSize%2 == 1) {
                 this->m_dwSize -= 1;
             }

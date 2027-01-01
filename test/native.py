@@ -21,7 +21,7 @@ import sys
 import tarfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-COMMIT = "549822e"  # what acre2/ was made from
+COMMIT = "v2.15.0.1066"  # what acre2/ was made from
 
 
 def run(command, cwd):

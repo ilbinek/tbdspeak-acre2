@@ -11,6 +11,8 @@
 
 #include "tbd_plugin.h"
 
+#include <algorithm>
+#include <cctype>
 #include <list>
 #include <memory>
 #include <vector>
@@ -84,6 +86,13 @@ static std::string toWave(const std::vector<short> &samples) {
     return wave;
 }
 
+// CSoundPlayback::isValidId
+static bool isValidName(const std::string &name) {
+    return !name.empty() && (name.length() <= 128) && std::all_of(name.begin(), name.end(), [](const unsigned char c) {
+        return (c < 0x80) && (std::isalnum(c) || (c == '_') || (c == '-'));
+    });
+}
+
 void acre::Sounds::play(const std::string &message) {
     CEngine *const engine = CEngine::getInstance();
     if (engine->getSoundSystemOverride() || !engine->getGameServer()->getConnected()) {
@@ -92,8 +101,9 @@ void acre::Sounds::play(const std::string &message) {
 
     std::string text = message;
     const CTextMessage parsed(&text[0], text.length());
+    const std::string item = parsed.getParameterAsString(0);
     CWave wave;
-    if (!wave.Load(engine->getClient()->getTempFilePath() + "\\" + parsed.getParameterAsString(0))) {
+    if (!isValidName(item) || !wave.Load(engine->getClient()->getTempFilePath() + "\\" + item)) {
         return; // the game has been told
     }
 
@@ -126,7 +136,7 @@ void acre::Sounds::play(const std::string &message) {
     const std::string name = "sound " + std::to_string(count % SOUNDS);
     const std::string file = toWave(samples);
     if (samples.empty() || (tbd_sound_load(name.c_str(), file.data(), static_cast<uint32_t>(file.size())) != TBD_OK)) {
-        LOG("The sound [%s] could not be loaded", parsed.getParameterAsString(0).c_str());
+        LOG("The sound [%s] could not be loaded", item.c_str());
         return;
     }
     count++;

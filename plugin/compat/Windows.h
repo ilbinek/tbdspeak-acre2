@@ -53,16 +53,20 @@ inline void CoUninitialize() {}
 /* The safe versions of text functions. What does not fit is cut short: Microsoft's
  * would end the program. */
 
-inline int vsprintf_s(char *const buffer, const size_t size, const char *const format, va_list arguments) {
-    return vsnprintf(buffer, size, format, arguments);
+#define _TRUNCATE ((size_t)-1)
+#define STRUNCATE 80
+
+// Only with _TRUNCATE: -1 when it did not fit
+inline int _vsnprintf_s(char *const buffer, const size_t size, const size_t, const char *const format, va_list arguments) {
+    const int length = vsnprintf(buffer, size, format, arguments);
+    return ((length < 0) || (static_cast<size_t>(length) >= size)) ? -1 : length;
 }
 
-inline int strcat_s(char *const buffer, const size_t size, const char *const text) {
+// Only with _TRUNCATE
+inline int strncat_s(char *const buffer, const size_t size, const char *const text, const size_t) {
     const size_t length = strlen(buffer);
-    if (length + 1 < size) {
-        snprintf(buffer + length, size - length, "%s", text);
-    }
-    return 0;
+    const int added = snprintf(buffer + length, size - length, "%s", text);
+    return ((added < 0) || (length + static_cast<size_t>(added) >= size)) ? STRUNCATE : 0;
 }
 
 inline int strncpy_s(char *const buffer, const size_t size, const char *const text, const size_t count) {

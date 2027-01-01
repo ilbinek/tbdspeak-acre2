@@ -16,7 +16,7 @@ The sound and radio code is ACRE2's own, compiled to WebAssembly, so it sounds t
 
 | Folder | |
 | --- | --- |
-| `acre2/` | ACRE2's `ACRE2Core` and `ACRE2Shared` at [`549822e`](https://github.com/IDI-Systems/acre2/commit/549822e), with the changes in [CHANGES.md](CHANGES.md) |
+| `acre2/` | ACRE2's `ACRE2Core` and `ACRE2Shared` of [2.15.0.1066](https://github.com/IDI-Systems/acre2/releases/tag/v2.15.0.1066), with the changes in [CHANGES.md](CHANGES.md) |
 | `plugin/main/` | the connection to Arma, the microphone, the channel, messages to other players, settings |
 | `plugin/audio/` | runs ACRE2's sound engine for each voice |
 | `plugin/compat/` | the few parts of Windows that ACRE2 needs |
@@ -36,16 +36,23 @@ The sound and radio code is ACRE2's own, compiled to WebAssembly, so it sounds t
 
 makes `build/acre2-<version>.tbdplugin`. It needs Python 3.12 and downloads its compiler, the [WASI SDK](https://github.com/WebAssembly/wasi-sdk). The same source always gives the same file.
 
-ACRE2 warns players when the plugin and the mod have different versions. `MOD_VERSION` in `build.py` is the mod's version and goes up with every release of ACRE2.
+## When ACRE2 has a new release
+
+ACRE2 warns players when the plugin and the mod have different versions, so every release of ACRE2 needs one here.
+
+1. Bring the changes in `ACRE2Core` and `ACRE2Shared` into `acre2/`, and those in `ACRE2TS` into `plugin/main/` where it does the same.
+2. Set `MOD_VERSION` in `build.py`, `COMMIT` in `test/native.py` and `version` in `plugin/package/plugin.json`.
+3. Update `CHANGES.md` and run the tests.
 
 ## Tests
 
     node test/order.mjs build/acre2      # late, lost and swapped messages
     node test/hostile.mjs build/acre2    # broken and malicious messages
+    node test/limits.mjs build/acre2     # what must be refused
 
 `test/compare.mjs` plays 27 scenes to this plugin and to the original and compares every message and sample. It needs Windows, Visual Studio and a clone of ACRE2:
 
-    python build.py --folder --mod-version 2.14.0.1065
+    python build.py --folder --mod-version 2.15.0.1066
     python test/native.py build/original --acre2 ../acre2
     python test/voice.py build/voice.raw
     node test/compare.mjs build/acre2 build/original/reference.exe build/voice.raw build/out
