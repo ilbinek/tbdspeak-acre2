@@ -38,7 +38,7 @@ makes `build/acre2-<version>.tbdplugin`. It needs Python 3.12 and downloads its 
 
 ## When ACRE2 has a new release
 
-ACRE2 warns players when the plugin and the mod have different versions, so every release of ACRE2 needs one here.
+ACRE2 warns players when the plugin and the mod have different versions, so every release of ACRE2 needs one here. `test/upstream.py`, which GitHub runs once a day, fails until then and lists what has changed.
 
 1. Bring the changes in `ACRE2Core` and `ACRE2Shared` into `acre2/`, and those in `ACRE2TS` into `plugin/main/` where it does the same.
 2. Set `MOD_VERSION` in `build.py`, `COMMIT` in `test/native.py` and `version` in `plugin/package/plugin.json`.
