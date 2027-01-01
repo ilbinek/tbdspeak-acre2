@@ -1,6 +1,6 @@
 /*
  * TBDSpeak, as far as the plugin can tell: runs main.wasm and audio.wasm in Node with
- * the calls and events of the plugin API 0.8. The clock is the caller's.
+ * the calls and events of the plugin API 0.9. The clock is the caller's.
  */
 
 import fs from 'node:fs';

@@ -8,7 +8,8 @@ acre2-<version>.tbdplugin, in build.
 
 The compiler is the WASI SDK. WASI_SDK_PATH says where it is; without it, the release
 below is downloaded once, compared with its hash, and unpacked beside the build.
-The same sources make the same package, byte for byte, wherever it is built.
+The same sources make the same package, byte for byte, on the same system:
+the WASI SDK's own library differs between Windows and Linux.
 """
 
 import argparse

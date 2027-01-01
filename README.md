@@ -34,7 +34,7 @@ The sound and radio code is ACRE2's own, compiled to WebAssembly, so it sounds t
 
     python build.py
 
-makes `build/acre2-<version>.tbdplugin`. It needs Python 3.12 and downloads its compiler, the [WASI SDK](https://github.com/WebAssembly/wasi-sdk). The same source always gives the same file.
+makes `build/acre2-<version>.tbdplugin`. It needs Python 3.12 and downloads its compiler, the [WASI SDK](https://github.com/WebAssembly/wasi-sdk). The same source gives the same file on the same system.
 
 ## When ACRE2 has a new release
 

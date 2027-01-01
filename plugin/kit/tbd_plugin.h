@@ -49,7 +49,7 @@
 extern "C" {
 #endif
 
-#define TBD_API "0.8"
+#define TBD_API "0.9"
 
 /* What functions return. */
 enum {
